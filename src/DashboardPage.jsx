@@ -1,40 +1,41 @@
-import React, { useState, useMemo } from "react"; 
-import { Card, Col, Row, Statistic, Table, Tag, Typography, Drawer, Space, Spin } from "antd"; 
-import { TeamOutlined, ProfileOutlined, AppstoreAddOutlined } from "@ant-design/icons"; 
+import React, { useMemo } from "react";
+import { Card, Col, Row, Statistic, Table, Tag, Typography, Drawer, Space, Spin } from "antd";
+import { TeamOutlined, ProfileOutlined, AppstoreAddOutlined } from "@ant-design/icons";
 
-const { Text, Link } = Typography; 
+const { Text, Link } = Typography;
 
-export default function DashboardPage({ jobs, candidates, loading = false }) { 
+export default function DashboardPage({ jobs = [], candidates = [], loading = false }) {
   const totalOpenings = useMemo(
     () => jobs.reduce((sum, j) => sum + (j.openings ?? 0), 0),
     [jobs]
   );
+
+  // Show first 5 as "recent"
   const recentJobs = jobs.slice(0, 5);
-  const recentCandidates = candidates.slice(0, 5);
+  const recentCandidates = candidates
+    .slice()
+    .sort((a, b) => (b.appliedAt || "").localeCompare(a.appliedAt || ""))
+    .slice(0, 5);
 
-  // Drawer 控制
-  const [openJob, setOpenJob] = useState(null);
-  const [openCandidate, setOpenCandidate] = useState(null);
+  const [openJob, setOpenJob] = React.useState(null);
+  const [openCandidate, setOpenCandidate] = React.useState(null);
 
-  // ====== Jobs 表格 ======
   const jobColumns = [
     { title: "Title", dataIndex: "title", key: "title", render: (t) => <Text strong>{t}</Text> },
     {
       title: "Type",
       dataIndex: "type",
       key: "type",
-      render: (t) => (
-        <Tag color={t === "Full-time" ? "blue" : "purple"}>{t}</Tag>
-      ),
+      render: (t) => <Tag color={t === "Full-time" ? "blue" : "purple"}>{t}</Tag>,
       width: 120,
     },
     { title: "Location", dataIndex: "location", key: "location", width: 160 },
     { title: "Openings", dataIndex: "openings", key: "openings", width: 110 },
   ];
 
-  // ====== Candidates 表格 ======
+  // Align to db.json: name -> full_name, email -> email, position -> position, appliedAt -> appliedAt
   const candidateColumns = [
-    { title: "Name", dataIndex: "name", key: "name", render: (t) => <Text strong>{t}</Text> },
+    { title: "Name", dataIndex: "full_name", key: "full_name", render: (t) => <Text strong>{t}</Text> },
     { title: "Position", dataIndex: "position", key: "position", width: 200 },
     {
       title: "Email",
@@ -48,7 +49,6 @@ export default function DashboardPage({ jobs, candidates, loading = false }) {
 
   return (
     <Space direction="vertical" size={16} style={{ width: "100%" }}>
-      {/* 统计卡片 */}
       <Row gutter={[16, 16]}>
         <Col xs={24} md={8}>
           <Card className="stat-card jobs">
@@ -57,12 +57,12 @@ export default function DashboardPage({ jobs, candidates, loading = false }) {
         </Col>
         <Col xs={24} md={8}>
           <Card className="stat-card candidates">
-            <Statistic 
-              title="Candidates" 
-              value={loading ? 0 : candidates.length} 
-              prefix={<TeamOutlined />} 
+            <Statistic
+              title="Candidates"
+              value={loading ? 0 : candidates.length}
+              prefix={<TeamOutlined />}
             />
-            {loading && <Text type="secondary" style={{marginLeft: '8px'}}>加载中...</Text>}
+            {loading && <Text type="secondary" style={{ marginLeft: 8 }}>Loading…</Text>}
           </Card>
         </Col>
         <Col xs={24} md={8}>
@@ -72,7 +72,6 @@ export default function DashboardPage({ jobs, candidates, loading = false }) {
         </Col>
       </Row>
 
-      {/* 最近职位 */}
       <Card className="recent-panel" title="Recent Jobs">
         <Table
           rowKey="id"
@@ -82,15 +81,14 @@ export default function DashboardPage({ jobs, candidates, loading = false }) {
           onRow={(record) => ({
             onClick: () => setOpenJob(record),
           })}
-          locale={{ emptyText: '暂无职位数据' }}
+          locale={{ emptyText: "No job data" }}
         />
       </Card>
 
-      {/* 最近候选人 */}
       <Card className="recent-panel" title="Recent Candidates">
         {loading ? (
-          <div style={{ textAlign: 'center', padding: '40px' }}>
-            <Spin size="large" tip="正在加载候选人数据..." />
+          <div style={{ textAlign: "center", padding: 40 }}>
+            <Spin size="large" tip="Loading candidates…" />
           </div>
         ) : (
           <Table
@@ -101,7 +99,7 @@ export default function DashboardPage({ jobs, candidates, loading = false }) {
             onRow={(record) => ({
               onClick: () => setOpenCandidate(record),
             })}
-            locale={{ emptyText: '暂无候选人数据' }}
+            locale={{ emptyText: "No candidate data" }}
           />
         )}
       </Card>
@@ -125,32 +123,51 @@ export default function DashboardPage({ jobs, candidates, loading = false }) {
         )}
       </Drawer>
 
-      {/* Candidate Drawer */}
+      {/* Candidate Drawer (aligned to ResumeOut + position/appliedAt) */}
       <Drawer
-        title={openCandidate?.name}
+        title={openCandidate?.full_name}
         placement="right"
-        width={450}
+        width={480}
         onClose={() => setOpenCandidate(null)}
         open={!!openCandidate}
       >
         {openCandidate && (
           <Space direction="vertical" size={16}>
             <div><Text strong>Email:</Text> {openCandidate.email}</div>
-            <div><Text strong>Position Applied:</Text> {openCandidate.position}</div>
+            <div><Text strong>Phone:</Text> {openCandidate.phone}</div>
+            <div><Text strong>Location:</Text> {openCandidate.location}</div>
+            <div><Text strong>Position:</Text> {openCandidate.position}</div>
             <div><Text strong>Applied At:</Text> {openCandidate.appliedAt}</div>
-            {openCandidate.resumeFileName && (
-              <div><Text strong>Resume:</Text> {openCandidate.resumeFileName}</div>
-            )}
-            {openCandidate.bestMatch && (
+            {!!openCandidate.skills?.length && (
               <div>
-                <Text strong>最佳匹配分析：</Text>
-                <p>{openCandidate.bestMatch}</p>
+                <Text strong>Skills:</Text> {openCandidate.skills.join(", ")}
               </div>
             )}
-            {openCandidate.resumeData?.skills && openCandidate.resumeData.skills.length > 0 && (
+            {!!openCandidate.experiences?.length && (
               <div>
-                <Text strong>Skills:</Text>
-                <div>{openCandidate.resumeData.skills.join(', ')}</div>
+                <Text strong>Experiences:</Text>
+                <div style={{ marginLeft: 12 }}>
+                  {openCandidate.experiences.map((exp, i) => (
+                    <div key={i} style={{ marginBottom: 8 }}>
+                      <div><Text strong>{exp.title}</Text> @ {exp.company}</div>
+                      <div>{exp.start_date} - {exp.end_date} · {exp.location}</div>
+                      <div style={{ color: "#555" }}>{exp.description}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            {!!openCandidate.educations?.length && (
+              <div>
+                <Text strong>Educations:</Text>
+                <div style={{ marginLeft: 12 }}>
+                  {openCandidate.educations.map((ed, i) => (
+                    <div key={i} style={{ marginBottom: 8 }}>
+                      <div><Text strong>{ed.school}</Text> — {ed.degree} in {ed.major}</div>
+                      <div>{ed.start_date} - {ed.end_date}</div>
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
           </Space>

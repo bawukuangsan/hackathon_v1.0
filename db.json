@@ -1,0 +1,931 @@
+{
+  "jobs": [
+    {
+      "id": "1",
+      "title": "Frontend Engineer",
+      "description": "Own UI development for a modern B2B dashboard.",
+      "location": "Sydney",
+      "type": "Full-time",
+      "openings": 2,
+      "skills": "React, TypeScript, Ant Design, CSS Modules, Vite",
+      "requiredSkills": [
+        "React",
+        "TypeScript",
+        "Ant Design",
+        "CSS Modules",
+        "Vite"
+      ],
+      "postedAt": "2025-09-19"
+    },
+    {
+      "id": "2",
+      "title": "Backend Engineer",
+      "description": "Design and implement REST/GraphQL APIs.",
+      "location": "Melbourne",
+      "type": "Full-time",
+      "openings": 1,
+      "skills": "Node.js, Express, PostgreSQL, Prisma, Redis",
+      "requiredSkills": [
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "Prisma",
+        "Redis"
+      ],
+      "postedAt": "2025-09-18"
+    },
+    {
+      "id": "3",
+      "title": "Data Scientist",
+      "description": "Build predictive models and analytics.",
+      "location": "Sydney",
+      "type": "Full-time",
+      "openings": 1,
+      "skills": "Python, Pandas, Scikit-learn, SQL, Feature Engineering",
+      "requiredSkills": [
+        "Python",
+        "Pandas",
+        "Scikit-learn",
+        "SQL",
+        "Feature Engineering"
+      ],
+      "postedAt": "2025-09-17"
+    },
+    {
+      "id": "4",
+      "title": "Mobile Engineer",
+      "description": "Develop cross-platform mobile apps.",
+      "location": "Remote",
+      "type": "Full-time",
+      "openings": 1,
+      "skills": "React Native, TypeScript, Testing Library, CI/CD",
+      "requiredSkills": [
+        "React Native",
+        "TypeScript",
+        "Testing Library",
+        "CI/CD"
+      ],
+      "postedAt": "2025-09-16"
+    },
+    {
+      "id": "5",
+      "title": "DevOps Engineer",
+      "description": "Own CI/CD pipelines and cloud infra.",
+      "location": "Sydney",
+      "type": "Full-time",
+      "openings": 1,
+      "skills": "AWS, Docker, Kubernetes, Terraform, GitHub Actions",
+      "requiredSkills": [
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "GitHub Actions"
+      ],
+      "postedAt": "2025-09-15"
+    },
+    {
+      "id": "6",
+      "title": "Product Manager",
+      "description": "Drive roadmap and product discovery.",
+      "location": "Sydney",
+      "type": "Full-time",
+      "openings": 1,
+      "skills": "User Research, Roadmapping, Analytics, A/B Testing",
+      "requiredSkills": [
+        "User Research",
+        "Roadmapping",
+        "Analytics",
+        "A/B Testing"
+      ],
+      "postedAt": "2025-09-14"
+    },
+    {
+      "id": "7",
+      "title": "UX Designer",
+      "description": "Design delightful flows and components.",
+      "location": "Melbourne",
+      "type": "Full-time",
+      "openings": 1,
+      "skills": "Figma, Prototyping, Design Systems, Accessibility",
+      "requiredSkills": [
+        "Figma",
+        "Prototyping",
+        "Design Systems",
+        "Accessibility"
+      ],
+      "postedAt": "2025-09-13"
+    },
+    {
+      "id": "8",
+      "title": "QA Engineer",
+      "description": "Lead test strategy and automation.",
+      "location": "Remote",
+      "type": "Full-time",
+      "openings": 1,
+      "skills": "Playwright, Cypress, Jest, CI, Bug Triage",
+      "requiredSkills": [
+        "Playwright",
+        "Cypress",
+        "Jest",
+        "CI",
+        "Bug Triage"
+      ],
+      "postedAt": "2025-09-12"
+    },
+    {
+      "id": "9",
+      "title": "Security Engineer",
+      "description": "Harden systems, own security audits.",
+      "location": "Sydney",
+      "type": "Full-time",
+      "openings": 1,
+      "skills": "OWASP, Threat Modeling, SAST, DAST, Secrets Mgmt",
+      "requiredSkills": [
+        "OWASP",
+        "Threat Modeling",
+        "SAST",
+        "DAST",
+        "Secrets Management"
+      ],
+      "postedAt": "2025-09-11"
+    },
+    {
+      "id": "10",
+      "title": "ML Engineer",
+      "description": "Ship ML features end-to-end.",
+      "location": "Sydney",
+      "type": "Full-time",
+      "openings": 2,
+      "skills": "Python, PyTorch, FastAPI, Vector DB, Retrieval",
+      "requiredSkills": [
+        "Python",
+        "PyTorch",
+        "FastAPI",
+        "Vector DB",
+        "Retrieval"
+      ],
+      "postedAt": "2025-09-10"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "1",
+      "position": "Frontend Engineer",
+      "appliedAt": "2025-09-20",
+      "full_name": "Alice Johnson",
+      "email": "alice@example.com",
+      "phone": "+61 400 000 001",
+      "location": "Sydney",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Ant Design",
+        "CSS Modules",
+        "Vite"
+      ],
+      "experiences": [
+        {
+          "title": "Frontend Engineer",
+          "company": "Acme Corp",
+          "start_date": "2023-02",
+          "end_date": "2025-08",
+          "location": "Sydney",
+          "description": "Built B2B dashboard UI components, improved load performance and accessibility."
+        }
+      ],
+      "educations": [
+        {
+          "school": "UNSW",
+          "degree": "BSc",
+          "major": "Computer Science",
+          "start_date": "2019-09",
+          "end_date": "2022-06"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "position": "Backend Engineer",
+      "appliedAt": "2025-09-19",
+      "full_name": "Bob Smith",
+      "email": "bob@example.com",
+      "phone": "+61 400 000 002",
+      "location": "Melbourne",
+      "skills": [
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "Prisma",
+        "Redis"
+      ],
+      "experiences": [
+        {
+          "title": "Backend Engineer",
+          "company": "DataWorks",
+          "start_date": "2022-04",
+          "end_date": "2025-07",
+          "location": "Melbourne",
+          "description": "Designed REST/GraphQL services, database schema and caching with Redis."
+        }
+      ],
+      "educations": [
+        {
+          "school": "University of Melbourne",
+          "degree": "MEng",
+          "major": "Software Engineering",
+          "start_date": "2020-02",
+          "end_date": "2022-01"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "position": "Data Scientist",
+      "appliedAt": "2025-09-17",
+      "full_name": "Charlie Wang",
+      "email": "charlie@example.com",
+      "phone": "+61 400 000 003",
+      "location": "Sydney",
+      "skills": [
+        "Python",
+        "Pandas",
+        "Scikit-learn",
+        "SQL",
+        "Feature Engineering"
+      ],
+      "experiences": [
+        {
+          "title": "Data Scientist",
+          "company": "Insight AI",
+          "start_date": "2023-01",
+          "end_date": "2025-08",
+          "location": "Sydney",
+          "description": "Built predictive models, performed feature engineering, and delivered insights."
+        }
+      ],
+      "educations": [
+        {
+          "school": "ANU",
+          "degree": "MSc",
+          "major": "Data Science",
+          "start_date": "2021-02",
+          "end_date": "2022-12"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "position": "UX Designer",
+      "appliedAt": "2025-09-09",
+      "full_name": "Diana Lee",
+      "email": "diana@example.com",
+      "phone": "+61 400 000 004",
+      "location": "Melbourne",
+      "skills": [
+        "Figma",
+        "Prototyping",
+        "Design Systems",
+        "Accessibility",
+        "User Research"
+      ],
+      "experiences": [
+        {
+          "title": "UX Designer",
+          "company": "Flow Studio",
+          "start_date": "2022-06",
+          "end_date": "2025-06",
+          "location": "Melbourne",
+          "description": "Designed end-to-end user flows and components, led accessibility initiatives."
+        }
+      ],
+      "educations": [
+        {
+          "school": "RMIT",
+          "degree": "BA",
+          "major": "Interaction Design",
+          "start_date": "2018-03",
+          "end_date": "2021-11"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "position": "Product Manager",
+      "appliedAt": "2025-09-11",
+      "full_name": "Ethan Brown",
+      "email": "ethan@example.com",
+      "phone": "+61 400 000 005",
+      "location": "Sydney",
+      "skills": [
+        "User Research",
+        "Roadmapping",
+        "Analytics",
+        "A/B Testing",
+        "Agile"
+      ],
+      "experiences": [
+        {
+          "title": "Product Manager",
+          "company": "BrightApps",
+          "start_date": "2021-10",
+          "end_date": "2025-08",
+          "location": "Sydney",
+          "description": "Drove product discovery, managed roadmap, and shipped experimentation frameworks."
+        }
+      ],
+      "educations": [
+        {
+          "school": "Macquarie University",
+          "degree": "MBA",
+          "major": "Business Administration",
+          "start_date": "2019-02",
+          "end_date": "2021-06"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "position": "QA Engineer",
+      "appliedAt": "2025-09-21",
+      "full_name": "Fiona Chen",
+      "email": "fiona@example.com",
+      "phone": "+61 400 000 006",
+      "location": "Remote",
+      "skills": [
+        "Playwright",
+        "Cypress",
+        "Jest",
+        "CI/CD",
+        "Bug Triage"
+      ],
+      "experiences": [
+        {
+          "title": "QA Engineer",
+          "company": "QualityLabs",
+          "start_date": "2022-01",
+          "end_date": "2025-08",
+          "location": "Remote",
+          "description": "Led test strategy, automated E2E tests, and improved release quality."
+        }
+      ],
+      "educations": [
+        {
+          "school": "UTS",
+          "degree": "BSc",
+          "major": "Information Technology",
+          "start_date": "2017-09",
+          "end_date": "2020-06"
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "position": "Security Engineer",
+      "appliedAt": "2025-09-19",
+      "full_name": "George Miller",
+      "email": "george@example.com",
+      "phone": "+61 400 000 007",
+      "location": "Sydney",
+      "skills": [
+        "OWASP",
+        "Threat Modeling",
+        "SAST",
+        "DAST",
+        "Secrets Management"
+      ],
+      "experiences": [
+        {
+          "title": "Security Engineer",
+          "company": "ShieldSec",
+          "start_date": "2021-05",
+          "end_date": "2025-08",
+          "location": "Sydney",
+          "description": "Hardened systems, implemented SAST/DAST, and conducted security reviews."
+        }
+      ],
+      "educations": [
+        {
+          "school": "UNSW",
+          "degree": "BEng",
+          "major": "Computer Engineering",
+          "start_date": "2016-02",
+          "end_date": "2019-11"
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "position": "ML Engineer",
+      "appliedAt": "2025-09-17",
+      "full_name": "Hannah Kim",
+      "email": "hannah@example.com",
+      "phone": "+61 400 000 008",
+      "location": "Sydney",
+      "skills": [
+        "Python",
+        "PyTorch",
+        "FastAPI",
+        "Vector DB",
+        "Retrieval"
+      ],
+      "experiences": [
+        {
+          "title": "ML Engineer",
+          "company": "ModelOps",
+          "start_date": "2023-03",
+          "end_date": "2025-08",
+          "location": "Sydney",
+          "description": "Shipped ML features end-to-end, built retrieval pipelines and APIs."
+        }
+      ],
+      "educations": [
+        {
+          "school": "University of Sydney",
+          "degree": "MSc",
+          "major": "AI",
+          "start_date": "2020-02",
+          "end_date": "2022-12"
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "position": "Backend Engineer",
+      "appliedAt": "2025-09-18",
+      "full_name": "Ivan Petrov",
+      "email": "ivan@example.com",
+      "phone": "+61 400 000 009",
+      "location": "Melbourne",
+      "skills": [
+        "Node.js",
+        "PostgreSQL",
+        "Docker",
+        "REST",
+        "Redis"
+      ],
+      "experiences": [
+        {
+          "title": "Backend Engineer",
+          "company": "InfraSoft",
+          "start_date": "2022-08",
+          "end_date": "2025-07",
+          "location": "Melbourne",
+          "description": "Developed scalable APIs, optimized queries and caching strategies."
+        }
+      ],
+      "educations": [
+        {
+          "school": "Monash University",
+          "degree": "BSc",
+          "major": "Software Engineering",
+          "start_date": "2018-02",
+          "end_date": "2021-12"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "position": "Mobile Engineer",
+      "appliedAt": "2025-09-15",
+      "full_name": "Julia Roberts",
+      "email": "julia@example.com",
+      "phone": "+61 400 000 010",
+      "location": "Sydney",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Jest",
+        "Vite"
+      ],
+      "experiences": [
+        {
+          "title": "Frontend Engineer",
+          "company": "PixelWave",
+          "start_date": "2021-09",
+          "end_date": "2025-08",
+          "location": "Sydney",
+          "description": "Built component libraries, improved test coverage and DX."
+        }
+      ],
+      "educations": [
+        {
+          "school": "UTS",
+          "degree": "BSc",
+          "major": "Computer Science",
+          "start_date": "2017-03",
+          "end_date": "2020-11"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "position": "Data Scientist",
+      "appliedAt": "2025-09-16",
+      "full_name": "Kevin Zhang",
+      "email": "kevin@example.com",
+      "phone": "+61 400 000 011",
+      "location": "Sydney",
+      "skills": [
+        "Python",
+        "Pandas",
+        "SQL",
+        "Airflow",
+        "XGBoost"
+      ],
+      "experiences": [
+        {
+          "title": "Data Scientist",
+          "company": "Quantify",
+          "start_date": "2022-02",
+          "end_date": "2025-07",
+          "location": "Sydney",
+          "description": "Delivered forecasting models, built data pipelines with Airflow."
+        }
+      ],
+      "educations": [
+        {
+          "school": "ANU",
+          "degree": "BSc",
+          "major": "Statistics",
+          "start_date": "2018-02",
+          "end_date": "2021-12"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "position": "UX Designer",
+      "appliedAt": "2025-09-08",
+      "full_name": "Lisa Nguyen",
+      "email": "lisa@example.com",
+      "phone": "+61 400 000 012",
+      "location": "Melbourne",
+      "skills": [
+        "Figma",
+        "User Research",
+        "Prototyping",
+        "Design Systems",
+        "WCAG"
+      ],
+      "experiences": [
+        {
+          "title": "UX Designer",
+          "company": "Craft UX",
+          "start_date": "2021-04",
+          "end_date": "2025-06",
+          "location": "Melbourne",
+          "description": "Led research sprints, built scalable design system components."
+        }
+      ],
+      "educations": [
+        {
+          "school": "RMIT",
+          "degree": "BA",
+          "major": "Industrial Design",
+          "start_date": "2017-03",
+          "end_date": "2020-11"
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "position": "DevOps Engineer",
+      "appliedAt": "2025-09-13",
+      "full_name": "Mark Davis",
+      "email": "mark@example.com",
+      "phone": "+61 400 000 013",
+      "location": "Remote",
+      "skills": [
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "GitHub Actions"
+      ],
+      "experiences": [
+        {
+          "title": "DevOps Engineer",
+          "company": "CloudForge",
+          "start_date": "2020-11",
+          "end_date": "2025-08",
+          "location": "Remote",
+          "description": "Owned CI/CD, infra-as-code with Terraform, and Kubernetes operations."
+        }
+      ],
+      "educations": [
+        {
+          "school": "University of Adelaide",
+          "degree": "BEng",
+          "major": "Software Engineering",
+          "start_date": "2015-02",
+          "end_date": "2019-11"
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "position": "Product Manager",
+      "appliedAt": "2025-09-10",
+      "full_name": "Nina Patel",
+      "email": "nina@example.com",
+      "phone": "+61 400 000 014",
+      "location": "Sydney",
+      "skills": [
+        "User Research",
+        "Analytics",
+        "A/B Testing",
+        "OKRs",
+        "Roadmapping"
+      ],
+      "experiences": [
+        {
+          "title": "Product Manager",
+          "company": "NovaTech",
+          "start_date": "2021-07",
+          "end_date": "2025-08",
+          "location": "Sydney",
+          "description": "Drove growth initiatives, experimentation culture and product analytics."
+        }
+      ],
+      "educations": [
+        {
+          "school": "UNSW",
+          "degree": "MCom",
+          "major": "Business Analytics",
+          "start_date": "2019-02",
+          "end_date": "2021-01"
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "position": "QA Engineer",
+      "appliedAt": "2025-09-20",
+      "full_name": "Oscar Lopez",
+      "email": "oscar@example.com",
+      "phone": "+61 400 000 015",
+      "location": "Remote",
+      "skills": [
+        "Playwright",
+        "Cypress",
+        "Jest",
+        "Postman",
+        "CI"
+      ],
+      "experiences": [
+        {
+          "title": "QA Engineer",
+          "company": "Testify",
+          "start_date": "2022-03",
+          "end_date": "2025-07",
+          "location": "Remote",
+          "description": "Created robust test suites, API tests and release gates."
+        }
+      ],
+      "educations": [
+        {
+          "school": "UTS",
+          "degree": "BSc",
+          "major": "Information Systems",
+          "start_date": "2016-03",
+          "end_date": "2019-11"
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "position": "Security Engineer",
+      "appliedAt": "2025-09-18",
+      "full_name": "Priya Singh",
+      "email": "priya@example.com",
+      "phone": "+61 400 000 016",
+      "location": "Sydney",
+      "skills": [
+        "OWASP",
+        "Threat Modeling",
+        "Incident Response",
+        "SAST",
+        "DAST"
+      ],
+      "experiences": [
+        {
+          "title": "Security Engineer",
+          "company": "SafeLine",
+          "start_date": "2020-08",
+          "end_date": "2025-08",
+          "location": "Sydney",
+          "description": "Ran threat modeling sessions, security audits and incident response."
+        }
+      ],
+      "educations": [
+        {
+          "school": "University of Sydney",
+          "degree": "BSc",
+          "major": "Cybersecurity",
+          "start_date": "2016-02",
+          "end_date": "2019-11"
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "position": "ML Engineer",
+      "appliedAt": "2025-09-16",
+      "full_name": "Quinn Taylor",
+      "email": "quinn@example.com",
+      "phone": "+61 400 000 017",
+      "location": "Sydney",
+      "skills": [
+        "Python",
+        "PyTorch",
+        "FastAPI",
+        "Embeddings",
+        "Vector DB"
+      ],
+      "experiences": [
+        {
+          "title": "ML Engineer",
+          "company": "SearchAI",
+          "start_date": "2022-10",
+          "end_date": "2025-08",
+          "location": "Sydney",
+          "description": "Implemented embedding pipelines and retrieval augmented features."
+        }
+      ],
+      "educations": [
+        {
+          "school": "ANU",
+          "degree": "MSc",
+          "major": "Machine Learning",
+          "start_date": "2020-02",
+          "end_date": "2022-12"
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "position": "Mobile Engineer",
+      "appliedAt": "2025-09-14",
+      "full_name": "Ravi Kumar",
+      "email": "ravi@example.com",
+      "phone": "+61 400 000 018",
+      "location": "Melbourne",
+      "skills": [
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "Redis",
+        "Docker"
+      ],
+      "experiences": [
+        {
+          "title": "Backend Engineer",
+          "company": "ScaleAPI",
+          "start_date": "2021-05",
+          "end_date": "2025-08",
+          "location": "Melbourne",
+          "description": "Delivered scalable API endpoints, caching and containerized deployments."
+        }
+      ],
+      "educations": [
+        {
+          "school": "Monash University",
+          "degree": "MEng",
+          "major": "Information Technology",
+          "start_date": "2019-02",
+          "end_date": "2021-01"
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "position": "Frontend Engineer",
+      "appliedAt": "2025-09-21",
+      "full_name": "Sara Wilson",
+      "email": "sara@example.com",
+      "phone": "+61 400 000 019",
+      "location": "Sydney",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Ant Design",
+        "Jest",
+        "CSS-in-JS"
+      ],
+      "experiences": [
+        {
+          "title": "Frontend Engineer",
+          "company": "UIWorks",
+          "start_date": "2022-01",
+          "end_date": "2025-08",
+          "location": "Sydney",
+          "description": "Implemented complex UI flows and reusable component patterns."
+        }
+      ],
+      "educations": [
+        {
+          "school": "UNSW",
+          "degree": "BSc",
+          "major": "Computer Science",
+          "start_date": "2018-03",
+          "end_date": "2021-11"
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "position": "DevOps Engineer",
+      "appliedAt": "2025-09-12",
+      "full_name": "Tom Becker",
+      "email": "tom@example.com",
+      "phone": "+61 400 000 020",
+      "location": "Remote",
+      "skills": [
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "Monitoring"
+      ],
+      "experiences": [
+        {
+          "title": "DevOps Engineer",
+          "company": "DeployHub",
+          "start_date": "2020-06",
+          "end_date": "2025-08",
+          "location": "Remote",
+          "description": "Maintained multi-env CI/CD, infra provisioning and observability stack."
+        }
+      ],
+      "educations": [
+        {
+          "school": "QUT",
+          "degree": "BEng",
+          "major": "Computer Systems",
+          "start_date": "2015-03",
+          "end_date": "2019-11"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "position": "Unspecified",
+      "appliedAt": "2025-09-21",
+      "full_name": "Unknown",
+      "email": "unknown@example.com",
+      "phone": "",
+      "location": "",
+      "skills": [
+        "active directory",
+        "premiere",
+        "ibm aix",
+        "apple",
+        "architect",
+        "ecommerce",
+        "it support",
+        "linux",
+        "marketing strategy",
+        "ms exchange",
+        "network design",
+        "print production"
+      ],
+      "experiences": [
+        {
+          "title": "IT Consultant, Managing Member",
+          "company": "Company Name",
+          "duration": "2017-01 - Present",
+          "description": "Designed user interactions, supported hardware, conducted diagnostics."
+        },
+        {
+          "title": "CTO, Partner",
+          "company": "Company Name",
+          "duration": "2015-08 - 2017-01",
+          "description": "Re-branded, launched eCommerce, managed staff, streamlined processes."
+        },
+        {
+          "title": "CTO, Partner",
+          "company": "Company Name",
+          "duration": "2012-05 - 2015-08",
+          "description": "Provided IT solutions for SMBs, including network design."
+        },
+        {
+          "title": "IT Manager",
+          "company": "Company Name",
+          "duration": "2010-08 - 2012-05",
+          "description": "Managed IT support staff, developed policies, led cloud migration."
+        }
+      ],
+      "educations": [
+        {
+          "school": "St. John's University",
+          "degree": "BS",
+          "major": "Computer Science",
+          "duration": "1993"
+        }
+      ]
+    }
+  ],
+  "uploads": []
+}

@@ -1,42 +1,106 @@
+/* Layout 基础：让后台界面更贴近 AntD 的默认排版 */
+:root {
+  --page-max-width: 1200px;
+  --page-padding: 16px;
+  --card-gap: 16px;
+  --muted: #667085;
+  --panel-bg: #ffffff;
+  --panel-border: #f0f0f0;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
 #root {
-  max-width: 1280px;
+  max-width: var(--page-max-width);
   margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+  padding: var(--page-padding);
+  text-align: left;            /* 关键：不要全局居中 */
+  background: #fafafa;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+/* 去掉 Vite 模板遗留样式（如果不用 logo，可保留但不影响布局） */
+.logo { height: 0; width: 0; overflow: hidden; }
+
+/* 统一卡片间距 */
+.ant-card {
+  border-radius: 10px;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
+.stat-card .ant-statistic-title {
+  color: var(--muted);
+}
+
+.recent-panel,
+.management-table-panel,
+.form-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+}
+
+/* 表格：更紧凑一些，适合后台数据展示 */
+.ant-table {
+  background: #fff;
+}
+
+.ant-table-thead > tr > th {
+  font-weight: 600;
+  background: #fafbfc !important;
+}
+
+.ant-table-tbody > tr:hover > td {
+  background: #fafcff !important;
+}
+
+/* Drawer 内内容的间距 */
+.ant-drawer-body {
+  padding: 16px 20px;
+}
+
+/* 表单宽度与间距 */
+.form-panel .ant-form {
+  width: 100%;
+}
+
+.form-panel .ant-form-item {
+  margin-bottom: 14px;
+}
+
+/* 顶部统计卡片（Dashboard）色块提示可选 */
+.stat-card.jobs .ant-statistic-title { color: #3b82f6; }
+.stat-card.candidates .ant-statistic-title { color: #10b981; }
+.stat-card.openings .ant-statistic-title { color: #f59e0b; }
+
+/* Upload Dragger 的细节优化 */
+.ant-upload.ant-upload-drag {
+  background: #fcfcfd;
+  border-color: #e5e7eb;
+  border-radius: 12px;
+}
+
+.ant-upload.ant-upload-drag:hover {
+  border-color: #94a3b8;
+}
+
+/* 表格“Actions”列里按钮的紧凑间距 */
+.ant-space .ant-btn.ant-btn-sm {
+  padding: 0 10px;
+}
+
+/* 次要文本颜色（如 keyword hits、components 展示） */
+.text-muted {
+  color: var(--muted);
+}
+
+/* 兼容你已有类名（保留，但做无害化） */
+.card { padding: 0; background: transparent; border: 0; }
+.read-the-docs { color: var(--muted); }
+
+/* 响应式：在窄屏下适当减小左右 padding */
+@media (max-width: 768px) {
+  #root {
+    padding: 12px;
   }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
-}
-
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
 }
