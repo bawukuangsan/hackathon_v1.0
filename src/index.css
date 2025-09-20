@@ -2,3 +2,65 @@ body {
   margin: 0;
   font-family: Arial, sans-serif;
 }
+
+/* ===== Dashboard 美化 ===== */
+.dash-wrap { max-width: 1100px; margin: 0 auto; text-align: left; }
+.title { margin-bottom: 14px; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 10px 0 22px;
+}
+.stat-card {
+  border: 1px solid #eee; border-radius: 14px; padding: 16px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04); background: #fff;
+}
+.stat-value { font-size: 28px; font-weight: 700; line-height: 1; }
+.stat-label { color: #6b7280; margin-top: 6px; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.panel {
+  border: 1px solid #eee; border-radius: 14px; overflow: hidden; background: #fff;
+  box-shadow: 0 2px 18px rgba(0,0,0,0.05);
+}
+.panel-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: 14px 16px; border-bottom: 1px solid #f2f2f2;
+}
+.subtle { color: #9ca3af; font-size: 12px; }
+
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 12px 14px; border-bottom: 1px solid #f3f4f6; }
+.table thead th { background: #f9fafb; font-weight: 600; color: #4b5563; }
+.table tbody tr:hover { background: #fbfdff; }
+
+.row-click { cursor: pointer; transition: background 0.15s ease; }
+.row-click.active { background: #f5faff; }
+
+.empty { text-align: center; color: #9ca3af; padding: 18px; }
+
+/* tag */
+.tag { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid transparent; }
+.tag-blue { background: #eef6ff; color: #1d4ed8; border-color: #dbeafe; }
+.tag-purple { background: #f3e8ff; color: #6d28d9; border-color: #ede9fe; }
+
+/* popover 内联小卡片 */
+.popover-cell { background: #f8fbff; padding: 0; }
+.popover {
+  margin: 10px 8px; padding: 12px 14px;
+  border: 1px solid #e6f0ff; border-radius: 12px; background: #fff;
+  box-shadow: 0 6px 22px rgba(64, 123, 255, 0.08);
+}
+.popover-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.icon-btn {
+  border: none; background: transparent; cursor: pointer; font-size: 16px; line-height: 1;
+  color: #6b7280; padding: 6px; border-radius: 8px;
+}
+.icon-btn:hover { background: #f3f4f6; color: #111827; }
+.popover-body > div { margin: 6px 0; }
+.link { color: #2563eb; text-decoration: none; }
+.link:hover { text-decoration: underline; }

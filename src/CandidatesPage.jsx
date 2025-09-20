@@ -1,99 +1,108 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
+import {
+  Card, Table, Typography, Drawer, Space,
+  Button, Form, Input, DatePicker
+} from "antd";
 
-function CandidatesPage({ candidates, setCandidates }) {
-  const [selectedCandidate, setSelectedCandidate] = useState(null);
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [position, setPosition] = useState("");
-  const [appliedAt, setAppliedAt] = useState("");
-  const [search, setSearch] = useState("");
-  const [page, setPage] = useState(0);
+const { Text, Link } = Typography;
 
-  const itemsPerPage = 4;
+export default function CandidatesPage({ candidates, setCandidates }) {
+  const [openCandidate, setOpenCandidate] = useState(null);
+  const [form] = Form.useForm();
+  const [searchText, setSearchText] = useState("");
 
-  const handleAddCandidate = (e) => {
-    e.preventDefault();
+  // 稳定 ID
+  const nextId = useMemo(
+    () => (candidates.length ? Math.max(...candidates.map((c) => c.id)) + 1 : 1),
+    [candidates]
+  );
+
+  const handleAdd = (values) => {
     const newCandidate = {
-      id: candidates.length + 1,
-      name,
-      email,
-      position,
-      appliedAt,
+      id: nextId,
+      ...values,
+      appliedAt: values.appliedAt?.format("YYYY-MM-DD"),
     };
     setCandidates([...candidates, newCandidate]);
-    setName(""); setEmail(""); setPosition(""); setAppliedAt("");
+    form.resetFields();
   };
 
-  const filteredCandidates = candidates.filter(c => c.name.toLowerCase().includes(search.toLowerCase()));
-  const pagedCandidates = filteredCandidates.slice(page * itemsPerPage, (page + 1) * itemsPerPage);
+  const filteredCandidates = candidates.filter((c) =>
+    c.name.toLowerCase().includes(searchText.toLowerCase())
+  );
+
+  const columns = [
+    { title: "Name", dataIndex: "name", key: "name", render: (t) => <Text strong>{t}</Text> },
+    { title: "Position", dataIndex: "position", key: "position", width: 200 },
+    {
+      title: "Email",
+      dataIndex: "email",
+      key: "email",
+      render: (e) => <Link href={`mailto:${e}`}>{e}</Link>,
+      width: 260,
+    },
+    { title: "Applied", dataIndex: "appliedAt", key: "appliedAt", width: 160 },
+  ];
 
   return (
-    <div style={{ maxWidth: "1000px", margin: "20px auto", padding: "20px" }}>
-      <h1>Candidates</h1>
-
-      {/* Search */}
-      <div style={{ marginBottom: "20px" }}>
-        <input
-          type="text"
-          placeholder="Search candidates..."
-          value={search}
-          onChange={e => { setSearch(e.target.value); setPage(0); }}
-          style={{ padding: "6px 12px", width: "250px" }}
+    <Space direction="vertical" size={20} style={{ width: "100%" }}>
+      <Card
+        title="All Candidates"
+        extra={
+          <Input.Search
+            placeholder="Search candidates..."
+            allowClear
+            onChange={(e) => setSearchText(e.target.value)}
+            style={{ width: 250 }}
+          />
+        }
+      >
+        <Table
+          rowKey="id"
+          columns={columns}
+          dataSource={filteredCandidates}
+          pagination={{ pageSize: 5 }}
+          onRow={(record) => ({
+            onClick: () => setOpenCandidate(record),
+          })}
         />
-      </div>
+      </Card>
 
-      {/* Candidate Cards */}
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "20px" }}>
-        {pagedCandidates.map(c => (
-          <div key={c.id} style={{
-            flex: "1 1 calc(50% - 20px)",
-            padding: "15px",
-            border: "1px solid #ddd",
-            borderRadius: "8px",
-            cursor: "pointer",
-            backgroundColor: "#f9f9f9"
-          }} onClick={() => setSelectedCandidate(c)}>
-            <h3 style={{ margin: "0 0 5px 0" }}>{c.name}</h3>
-            <p style={{ margin: "4px 0" }}>{c.position} | {c.email}</p>
-          </div>
-        ))}
-      </div>
+      <Card title="Add New Candidate">
+        <Form layout="vertical" form={form} onFinish={handleAdd} style={{ maxWidth: 500 }}>
+          <Form.Item name="name" label="Name" rules={[{ required: true }]}>
+            <Input />
+          </Form.Item>
+          <Form.Item name="email" label="Email" rules={[{ required: true, type: "email" }]}>
+            <Input />
+          </Form.Item>
+          <Form.Item name="position" label="Position Applied" rules={[{ required: true }]}>
+            <Input />
+          </Form.Item>
+          <Form.Item name="appliedAt" label="Applied At" rules={[{ required: true }]}>
+            <DatePicker style={{ width: "100%" }} />
+          </Form.Item>
+          <Form.Item>
+            <Button type="primary" htmlType="submit">Add Candidate</Button>
+          </Form.Item>
+        </Form>
+      </Card>
 
-      {/* Pagination */}
-      <div style={{ display: "flex", justifyContent: "space-between", marginTop: "10px" }}>
-        <button disabled={page === 0} onClick={() => setPage(page - 1)}>Prev</button>
-        <button disabled={(page + 1) * itemsPerPage >= filteredCandidates.length} onClick={() => setPage(page + 1)}>Next</button>
-      </div>
-
-      {/* Candidate Modal */}
-      {selectedCandidate && (
-        <div style={{
-          position: "fixed", top: 0, left: 0, width: "100%", height: "100%",
-          backgroundColor: "rgba(0,0,0,0.5)", display: "flex", justifyContent: "center", alignItems: "center"
-        }}>
-          <div style={{ backgroundColor: "white", padding: "20px", borderRadius: "8px", width: "500px" }}>
-            <h2>{selectedCandidate.name}</h2>
-            <p><strong>Email:</strong> {selectedCandidate.email}</p>
-            <p><strong>Position Applied:</strong> {selectedCandidate.position}</p>
-            <p><strong>Applied At:</strong> {selectedCandidate.appliedAt}</p>
-            <button onClick={() => setSelectedCandidate(null)} style={{ padding: "6px 12px", marginTop: "10px" }}>Close</button>
-          </div>
-        </div>
-      )}
-
-      {/* Add Candidate Form */}
-      <section style={{ marginTop: "40px" }}>
-        <h2>Add New Candidate</h2>
-        <form onSubmit={handleAddCandidate} style={{ display: "flex", flexDirection: "column", gap: "15px" }}>
-          <input type="text" placeholder="Name" value={name} onChange={e => setName(e.target.value)} required />
-          <input type="email" placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} required />
-          <input type="text" placeholder="Position Applied" value={position} onChange={e => setPosition(e.target.value)} required />
-          <input type="date" placeholder="Applied At" value={appliedAt} onChange={e => setAppliedAt(e.target.value)} required />
-          <button type="submit" style={{ padding: "10px", backgroundColor: "#27ae60", color: "white", border: "none", borderRadius: "4px", cursor: "pointer" }}>Add Candidate</button>
-        </form>
-      </section>
-    </div>
+      <Drawer
+        title={openCandidate?.name}
+        placement="right"
+        width={400}
+        onClose={() => setOpenCandidate(null)}
+        open={!!openCandidate}
+      >
+        {openCandidate && (
+          <Space direction="vertical" size={12}>
+            <div><Text strong>Email:</Text> {openCandidate.email}</div>
+            <div><Text strong>Position:</Text> {openCandidate.position}</div>
+            <div><Text strong>Applied At:</Text> {openCandidate.appliedAt}</div>
+          </Space>
+        )}
+      </Drawer>
+    </Space>
   );
 }
-
-export default CandidatesPage;

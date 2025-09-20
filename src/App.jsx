@@ -33,13 +33,7 @@ function App() {
   const renderPage = () => {
     switch(activePage) {
       case "dashboard":
-        return <DashboardPage 
-                  jobs={jobs} 
-                  candidates={candidates} 
-                  setActivePage={setActivePage} 
-                  setSelectedJobId={setSelectedJobId}
-                  setSelectedCandidateId={setSelectedCandidateId}
-                />;
+        return <DashboardPage jobs={jobs} candidates={candidates} />;
       case "jobs":
         return <JobManagementPage 
                   jobs={jobs} 

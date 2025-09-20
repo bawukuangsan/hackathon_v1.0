@@ -1,110 +1,114 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
+import {
+  Card, Table, Tag, Typography, Drawer, Space,
+  Button, Form, Input, Select, InputNumber
+} from "antd";
 
-function JobManagementPage({ jobs, setJobs }) {
-  const [selectedJob, setSelectedJob] = useState(null);
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [location, setLocation] = useState("");
-  const [type, setType] = useState("Full-time");
-  const [openings, setOpenings] = useState(1);
-  const [skills, setSkills] = useState("");
-  const [search, setSearch] = useState("");
-  const [page, setPage] = useState(0);
+const { Text, Search } = Typography;
 
-  const itemsPerPage = 4;
+export default function JobManagementPage({ jobs, setJobs }) {
+  const [openJob, setOpenJob] = useState(null);
+  const [form] = Form.useForm();
+  const [searchText, setSearchText] = useState("");
 
-  const handleAddJob = (e) => {
-    e.preventDefault();
-    const newJob = {
-      id: jobs.length + 1,
-      title,
-      description,
-      location,
-      type,
-      openings,
-      skills,
-    };
+  // 稳定 ID
+  const nextId = useMemo(
+    () => (jobs.length ? Math.max(...jobs.map((j) => j.id)) + 1 : 1),
+    [jobs]
+  );
+
+  const handleAdd = (values) => {
+    const newJob = { id: nextId, ...values };
     setJobs([...jobs, newJob]);
-    setTitle(""); setDescription(""); setLocation(""); setType("Full-time"); setOpenings(1); setSkills("");
+    form.resetFields();
   };
 
-  const filteredJobs = jobs.filter(j => j.title.toLowerCase().includes(search.toLowerCase()));
-  const pagedJobs = filteredJobs.slice(page * itemsPerPage, (page + 1) * itemsPerPage);
+  const filteredJobs = jobs.filter((j) =>
+    j.title.toLowerCase().includes(searchText.toLowerCase())
+  );
+
+  const columns = [
+    { title: "Title", dataIndex: "title", key: "title", render: (t) => <Text strong>{t}</Text> },
+    {
+      title: "Type",
+      dataIndex: "type",
+      key: "type",
+      render: (t) => (
+        <Tag color={t === "Full-time" ? "blue" : "purple"}>{t}</Tag>
+      ),
+      width: 120,
+    },
+    { title: "Location", dataIndex: "location", key: "location", width: 180 },
+    { title: "Openings", dataIndex: "openings", key: "openings", width: 110 },
+  ];
 
   return (
-    <div style={{ maxWidth: "1000px", margin: "20px auto", padding: "20px" }}>
-      <h1>Job Management</h1>
-
-      {/* Search */}
-      <div style={{ marginBottom: "20px" }}>
-        <input
-          type="text"
-          placeholder="Search jobs..."
-          value={search}
-          onChange={e => { setSearch(e.target.value); setPage(0); }}
-          style={{ padding: "6px 12px", width: "250px" }}
+    <Space direction="vertical" size={20} style={{ width: "100%" }}>
+      <Card
+        title="All Jobs"
+        extra={
+          <Input.Search
+            placeholder="Search jobs..."
+            allowClear
+            onChange={(e) => setSearchText(e.target.value)}
+            style={{ width: 250 }}
+          />
+        }
+      >
+        <Table
+          rowKey="id"
+          columns={columns}
+          dataSource={filteredJobs}
+          pagination={{ pageSize: 5 }}
+          onRow={(record) => ({
+            onClick: () => setOpenJob(record),
+          })}
         />
-      </div>
+      </Card>
 
-      {/* Job Cards */}
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "20px" }}>
-        {pagedJobs.map(job => (
-          <div key={job.id} style={{
-            flex: "1 1 calc(50% - 20px)",
-            padding: "15px",
-            border: "1px solid #ddd",
-            borderRadius: "8px",
-            cursor: "pointer",
-            backgroundColor: "#f9f9f9"
-          }} onClick={() => setSelectedJob(job)}>
-            <h3 style={{ margin: "0 0 5px 0" }}>{job.title}</h3>
-            <p style={{ margin: "4px 0" }}>{job.location} | {job.type} | Openings: {job.openings}</p>
-          </div>
-        ))}
-      </div>
+      <Card title="Add New Job">
+        <Form layout="vertical" form={form} onFinish={handleAdd} style={{ maxWidth: 500 }}>
+          <Form.Item name="title" label="Title" rules={[{ required: true }]}>
+            <Input placeholder="Job title" />
+          </Form.Item>
+          <Form.Item name="description" label="Description" rules={[{ required: true }]}>
+            <Input.TextArea rows={3} />
+          </Form.Item>
+          <Form.Item name="location" label="Location" rules={[{ required: true }]}>
+            <Input />
+          </Form.Item>
+          <Form.Item name="type" label="Type" initialValue="Full-time">
+            <Select options={[{ value: "Full-time" }, { value: "Part-time" }]} />
+          </Form.Item>
+          <Form.Item name="openings" label="Openings" initialValue={1}>
+            <InputNumber min={1} style={{ width: "100%" }} />
+          </Form.Item>
+          <Form.Item name="skills" label="Skills">
+            <Input placeholder="Comma separated" />
+          </Form.Item>
+          <Form.Item>
+            <Button type="primary" htmlType="submit">Add Job</Button>
+          </Form.Item>
+        </Form>
+      </Card>
 
-      {/* Pagination */}
-      <div style={{ display: "flex", justifyContent: "space-between", marginTop: "10px" }}>
-        <button disabled={page === 0} onClick={() => setPage(page - 1)}>Prev</button>
-        <button disabled={(page + 1) * itemsPerPage >= filteredJobs.length} onClick={() => setPage(page + 1)}>Next</button>
-      </div>
-
-      {/* Job Details Modal */}
-      {selectedJob && (
-        <div style={{
-          position: "fixed", top: 0, left: 0, width: "100%", height: "100%",
-          backgroundColor: "rgba(0,0,0,0.5)", display: "flex", justifyContent: "center", alignItems: "center"
-        }}>
-          <div style={{ backgroundColor: "white", padding: "20px", borderRadius: "8px", width: "500px" }}>
-            <h2>{selectedJob.title}</h2>
-            <p><strong>Description:</strong> {selectedJob.description}</p>
-            <p><strong>Location:</strong> {selectedJob.location}</p>
-            <p><strong>Type:</strong> {selectedJob.type}</p>
-            <p><strong>Openings:</strong> {selectedJob.openings}</p>
-            <p><strong>Skills:</strong> {selectedJob.skills}</p>
-            <button onClick={() => setSelectedJob(null)} style={{ padding: "6px 12px", marginTop: "10px" }}>Close</button>
-          </div>
-        </div>
-      )}
-
-      {/* Add Job Form */}
-      <section style={{ marginTop: "40px" }}>
-        <h2>Add New Job</h2>
-        <form onSubmit={handleAddJob} style={{ display: "flex", flexDirection: "column", gap: "15px" }}>
-          <input type="text" placeholder="Title" value={title} onChange={e => setTitle(e.target.value)} required />
-          <input type="text" placeholder="Description" value={description} onChange={e => setDescription(e.target.value)} required />
-          <input type="text" placeholder="Location" value={location} onChange={e => setLocation(e.target.value)} required />
-          <select value={type} onChange={e => setType(e.target.value)}>
-            <option>Full-time</option>
-            <option>Part-time</option>
-          </select>
-          <input type="number" placeholder="Openings" value={openings} min={1} onChange={e => setOpenings(Number(e.target.value))} />
-          <input type="text" placeholder="Skills" value={skills} onChange={e => setSkills(e.target.value)} />
-          <button type="submit" style={{ padding: "10px", backgroundColor: "#27ae60", color: "white", border: "none", borderRadius: "4px", cursor: "pointer" }}>Add Job</button>
-        </form>
-      </section>
-    </div>
+      <Drawer
+        title={openJob?.title}
+        placement="right"
+        width={400}
+        onClose={() => setOpenJob(null)}
+        open={!!openJob}
+      >
+        {openJob && (
+          <Space direction="vertical" size={12}>
+            <div><Text strong>Description:</Text> {openJob.description}</div>
+            <div><Text strong>Location:</Text> {openJob.location}</div>
+            <div><Text strong>Type:</Text> {openJob.type}</div>
+            <div><Text strong>Openings:</Text> {openJob.openings}</div>
+            <div><Text strong>Skills:</Text> {openJob.skills}</div>
+          </Space>
+        )}
+      </Drawer>
+    </Space>
   );
 }
-
-export default JobManagementPage;
