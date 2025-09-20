@@ -44,7 +44,7 @@ export default function JobManagementPage({ jobs, setJobs }) {
 
   return (
     <Space direction="vertical" size={20} style={{ width: "100%" }}>
-      <Card
+      <Card className="management-table-panel"
         title="All Jobs"
         extra={
           <Input.Search
@@ -66,7 +66,7 @@ export default function JobManagementPage({ jobs, setJobs }) {
         />
       </Card>
 
-      <Card title="Add New Job">
+      <Card className="form-panel" title="Add New Job">
         <Form layout="vertical" form={form} onFinish={handleAdd} style={{ maxWidth: 500 }}>
           <Form.Item name="title" label="Title" rules={[{ required: true }]}>
             <Input placeholder="Job title" />
